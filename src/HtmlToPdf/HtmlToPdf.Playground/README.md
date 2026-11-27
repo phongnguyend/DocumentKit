@@ -24,7 +24,7 @@ npm run dev
 Open http://localhost:5174. Start HtmlToPdf.Proxy and the selected converter
 with their default launch profiles. Vite forwards `/api/*` to
 `http://localhost:62623`, removing `/api`. To use the Compose backend, create
-`.env.local` containing `HTML_TO_PDF_PROXY_URL=http://localhost:8080` and restart Vite.
+`.env.local` containing `HTML_TO_PDF_PROXY_URL=http://localhost:8130` and restart Vite.
 
 The client posts multipart field `file` to `/api/{chrome|playwright|puppeteer}/convert-file`.
 No CORS changes are required. Files are uploaded only when Convert is clicked.
@@ -34,7 +34,7 @@ uploaded. Conversion times out after two minutes.
 ## Docker
 
 Run `docker compose up --build -d` from the parent directory, then open
-http://localhost:8084. Nginx serves the frontend and forwards `/api/*` to the proxy.
+http://localhost:8134. Nginx serves the frontend and forwards `/api/*` to the proxy.
 For other deployments, configure the web server with the same forwarding rule.
 
 ## Checks

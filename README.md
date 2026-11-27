@@ -140,7 +140,7 @@ tags. To pin a release, set `IMAGE_TAG=1.2.3` in `.env` before running the comma
 use the image version without the Git tag prefix or `v`.
 
 The published playgrounds are available at http://localhost:8074 (PdfObjectKit),
-http://localhost:8084 (HTML),
+http://localhost:8134 (HTML),
 http://localhost:8094 (Excel), http://localhost:8104 (Word), and
 http://localhost:8114 (PowerPoint).
 Published Compose uses the same project names and ports as local Compose, so

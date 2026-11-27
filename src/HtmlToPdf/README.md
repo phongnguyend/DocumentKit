@@ -15,7 +15,7 @@ HTTP APIs.
 
 [`HtmlToPdf.Playground`](HtmlToPdf.Playground/README.md) provides a React 19 UI
 for dragging or uploading HTML, selecting a rendering engine, and downloading
-a PDF through `HtmlToPdf.Proxy`. With Docker Compose, open http://localhost:8084.
+a PDF through `HtmlToPdf.Proxy`. With Docker Compose, open http://localhost:8134.
 For local development, run `npm ci` and `npm run dev` in `HtmlToPdf.Playground`,
 then open http://localhost:5174 with the proxy and selected converter running.
 
@@ -62,7 +62,7 @@ To run the same test against a local API, from the repository root:
 
 ```powershell
 python -m pip install -r src/HtmlToPdf/integration/requirements.txt
-python src/HtmlToPdf/integration/convert_github.py --engine chrome --base-url http://localhost:8081 --output artifacts/htmltopdf-chrome
+python src/HtmlToPdf/integration/convert_github.py --engine chrome --base-url http://localhost:8131 --output artifacts/htmltopdf-chrome
 ```
 
 ### Convert a webpage URL
@@ -88,7 +88,7 @@ For complex pages, prefer Playwright or PuppeteerSharp. The site's print CSS
 still applies, so the PDF can differ from its normal browser layout.
 
 ```powershell
-Invoke-WebRequest -Uri http://localhost:8080/playwright/convert-url -Method Post -ContentType application/json -Body '{"url":"https://example.com"}' -OutFile webpage.pdf
+Invoke-WebRequest -Uri http://localhost:8130/playwright/convert-url -Method Post -ContentType application/json -Body '{"url":"https://example.com"}' -OutFile webpage.pdf
 ```
 
 The CLIs also accept a URL as their second argument, preserving the first
@@ -127,10 +127,10 @@ The APIs are available at:
 
 | Implementation | URL |
 | --- | --- |
-| YARP proxy | `http://localhost:8080` |
-| Chrome CLI | `http://localhost:8081` |
-| Playwright | `http://localhost:8082` |
-| PuppeteerSharp | `http://localhost:8083` |
+| YARP proxy | `http://localhost:8130` |
+| Chrome CLI | `http://localhost:8131` |
+| Playwright | `http://localhost:8132` |
+| PuppeteerSharp | `http://localhost:8133` |
 
 Use the proxy prefixes to select a converter. The prefix is removed before the
 request is forwarded:
@@ -147,7 +147,7 @@ For example:
 curl.exe -X POST `
   -F "file=@sample.html;type=text/html" `
   -o result.pdf `
-  http://localhost:8080/playwright/convert-file
+  http://localhost:8130/playwright/convert-file
 ```
 
 The corresponding backend health endpoints are available at `/chrome/health`,
@@ -187,15 +187,15 @@ Each container listens on port `8080`. Run one implementation at a time with
 the same host port:
 
 ```powershell
-docker run --rm --init -p 8080:8080 chrome-cli-api
+docker run --rm --init -p 8130:8080 chrome-cli-api
 ```
 
 ```powershell
-docker run --rm --init --ipc=host -p 8080:8080 playwright-api
+docker run --rm --init --ipc=host -p 8130:8080 playwright-api
 ```
 
 ```powershell
-docker run --rm --init -p 8080:8080 puppeteer-sharp-api
+docker run --rm --init -p 8130:8080 puppeteer-sharp-api
 ```
 
 Playwright recommends `--ipc=host` for Chromium to avoid shared-memory crashes.
@@ -204,20 +204,20 @@ To run all implementations simultaneously, map each one to a different host
 port:
 
 ```powershell
-docker run --rm --init -d -p 8081:8080 --name chrome-cli-api chrome-cli-api
-docker run --rm --init --ipc=host -d -p 8082:8080 --name playwright-api playwright-api
-docker run --rm --init -d -p 8083:8080 --name puppeteer-api puppeteer-sharp-api
+docker run --rm --init -d -p 8131:8080 --name chrome-cli-api chrome-cli-api
+docker run --rm --init --ipc=host -d -p 8132:8080 --name playwright-api playwright-api
+docker run --rm --init -d -p 8133:8080 --name puppeteer-api puppeteer-sharp-api
 ```
 
 ### Convert an HTML file
 
-With an API mapped to `localhost:8080`, use `curl.exe` from PowerShell:
+With an API mapped to `localhost:8130`, use `curl.exe` from PowerShell:
 
 ```powershell
 curl.exe -X POST `
   -F "file=@sample.html;type=text/html" `
   -o result.pdf `
-  http://localhost:8080/convert-file
+  http://localhost:8130/convert-file
 ```
 
 Linux or macOS:
@@ -226,16 +226,16 @@ Linux or macOS:
 curl -X POST \
   -F "file=@sample.html;type=text/html" \
   -o result.pdf \
-  http://localhost:8080/convert-file
+  http://localhost:8130/convert-file
 ```
 
-For the simultaneous-container example, use ports `8081`, `8082`, and `8083`
+For the simultaneous-container example, use ports `8131`, `8132`, and `8133`
 to compare the generated PDFs.
 
 ### Check API health
 
 ```powershell
-curl.exe http://localhost:8080/health
+curl.exe http://localhost:8130/health
 ```
 
 Expected response:
@@ -264,7 +264,7 @@ dotnet run --project .\HtmlToPdf.Playwright.Api
 ```
 
 The local development port is printed by ASP.NET Core when the project starts.
-Use that URL in place of `http://localhost:8080` in the examples above.
+Use that URL in place of `http://localhost:8130` in the examples above.
 
 After starting all three converter APIs locally, run the proxy with:
 

@@ -8,7 +8,7 @@ services:
     depends_on:
       - proxy
     ports:
-      - "8084:80"
+      - "8134:80"
 
   proxy:
     image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/html-to-pdf-proxy:${IMAGE_TAG:-latest}
@@ -24,7 +24,7 @@ services:
       ReverseProxy__Clusters__playwright-cluster__Destinations__destination1__Address: http://playwright-api:8080/
       ReverseProxy__Clusters__puppeteer-cluster__Destinations__destination1__Address: http://puppeteer-sharp-api:8080/
     ports:
-      - "8080:8080"
+      - "8130:8080"
 
   chrome-cli-api:
     image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/html-to-pdf-chrome-cli-api:${IMAGE_TAG:-latest}
@@ -32,7 +32,7 @@ services:
     pull_policy: always
     init: true
     ports:
-      - "8081:8080"
+      - "8131:8080"
 
   playwright-api:
     image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/html-to-pdf-playwright-api:${IMAGE_TAG:-latest}
@@ -41,7 +41,7 @@ services:
     init: true
     ipc: host
     ports:
-      - "8082:8080"
+      - "8132:8080"
 
   puppeteer-sharp-api:
     image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/html-to-pdf-puppeteer-sharp-api:${IMAGE_TAG:-latest}
@@ -49,4 +49,4 @@ services:
     pull_policy: always
     init: true
     ports:
-      - "8083:8080"
+      - "8133:8080"
