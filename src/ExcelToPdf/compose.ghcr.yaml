@@ -1,4 +1,4 @@
-name: excel-to-pdf
+name: documentkit-excel-to-pdf-ghcr
 
 services:
   playground:

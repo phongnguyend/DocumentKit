@@ -1,4 +1,4 @@
-name: word-to-pdf
+name: documentkit-word-to-pdf-dockerhub
 
 services:
   playground:

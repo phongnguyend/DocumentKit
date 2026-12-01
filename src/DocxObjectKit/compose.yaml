@@ -1,4 +1,4 @@
-name: docxobjectkit
+name: documentkit-docxobjectkit-local
 services:
   api:
     build:

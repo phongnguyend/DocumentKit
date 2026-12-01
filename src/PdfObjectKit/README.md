@@ -28,9 +28,10 @@ docker compose -f compose.dockerhub.yaml up -d
 
 Compose loads `.env` automatically. Set `IMAGE_TAG` to a version such as
 `1.2.3` to pin a release. Published images target Linux AMD64 and are pulled
-on each `up`. All Compose files use the same project and ports, so switching
-between them replaces the existing deployment. Stop it with `docker compose
-down` or `docker compose -f compose.dockerhub.yaml down`, respectively.
+on each `up`. Compose projects use `-local`, `-dockerhub`, and `-ghcr` suffixes
+to keep separate containers. Create each variant once with `up -d`, then use
+`stop` and `start` to switch without recreating containers. Stop the active
+variant first because the variants share host ports.
 
 To use GitHub Container Registry (GHCR), set `GHCR_NAMESPACE=phongnguyend/documentkit`
 (the lowercase GitHub owner/repository) in this folder's `.env` file, then run
@@ -39,7 +40,8 @@ release such as `1.2.3`, `branch-main` (if `main` is the default branch), or
 `sha-<full-commit-SHA>`. For a fork, use its lowercase owner/repository instead.
 If the packages are private, authenticate with `docker login ghcr.io` first.
 This uses the same services and ports as the other Compose files. Stop it with
-`docker compose -f compose.ghcr.yaml down`.
+`docker compose -f compose.ghcr.yaml stop`; resume it with
+`docker compose -f compose.ghcr.yaml start` after its first `up -d`.
 
 The CLI is optional and does not start with the playground. Put input files in
 the `data` folder beside the Compose file; it is mounted at `/data` and ignored

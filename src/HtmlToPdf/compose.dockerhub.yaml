@@ -1,4 +1,4 @@
-name: html-to-pdf
+name: documentkit-html-to-pdf-dockerhub
 
 services:
   playground:

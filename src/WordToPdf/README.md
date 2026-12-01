@@ -29,7 +29,8 @@ release such as `1.2.3`, `branch-main` (if `main` is the default branch), or
 `sha-<full-commit-SHA>`. For a fork, use its lowercase owner/repository instead.
 If the packages are private, authenticate with `docker login ghcr.io` first.
 This uses the same services and ports as the other Compose files. Stop it with
-`docker compose -f compose.ghcr.yaml down`.
+`docker compose -f compose.ghcr.yaml stop`; resume it with
+`docker compose -f compose.ghcr.yaml start` after its first `up -d`.
 
 The commands below build images locally.
 

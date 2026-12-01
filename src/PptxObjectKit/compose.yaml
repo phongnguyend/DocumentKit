@@ -1,4 +1,4 @@
-name: pptxobjectkit
+name: documentkit-pptxobjectkit-local
 services:
   api:
     build:

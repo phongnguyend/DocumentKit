@@ -143,12 +143,17 @@ The published playgrounds are available at http://localhost:8074 (PdfObjectKit),
 http://localhost:8134 (HTML),
 http://localhost:8094 (Excel), http://localhost:8104 (Word), and
 http://localhost:8114 (PowerPoint).
-Published Compose uses the same project names and ports as local Compose, so
-it replaces that solution's existing containers when switching deployment modes.
+Compose projects use `-local`, `-dockerhub`, and `-ghcr` suffixes to keep
+separate containers. Create each variant once with `up -d`, then switch using
+`stop` and `start`. They share host ports, so stop the active variant first.
+Existing containers under the old project names need a one-time migration;
+changing the project name does not rename existing containers.
 Images require Linux containers and target AMD64.
 
 To stop the published deployment, run
-`docker compose -f compose.dockerhub.yaml down` from its solution folder.
+`docker compose -f compose.dockerhub.yaml stop` from its solution folder.
+Resume it with `docker compose -f compose.dockerhub.yaml start`.
+Use `down` only when you want to remove the containers.
 
 ## NuGet dependency updates
 

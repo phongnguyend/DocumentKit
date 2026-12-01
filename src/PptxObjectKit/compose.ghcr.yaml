@@ -1,7 +1,7 @@
 # Set GHCR_NAMESPACE to the lowercase GitHub owner/repository (e.g. phongnguyend/documentkit).
 # IMAGE_TAG defaults to latest; release, branch-<branch>, and sha-<full-commit-SHA> tags are supported.
 # Run: docker compose -f compose.ghcr.yaml up -d
-name: pptxobjectkit
+name: documentkit-pptxobjectkit-ghcr
 services:
   api:
     ports:

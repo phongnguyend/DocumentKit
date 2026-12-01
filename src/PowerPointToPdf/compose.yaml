@@ -1,4 +1,4 @@
-name: powerpoint-to-pdf
+name: documentkit-powerpoint-to-pdf-local
 
 services:
   playground:
