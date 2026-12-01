@@ -1,0 +1,19 @@
+# Set DOCKERHUB_NAMESPACE to the Docker Hub account or organization used by the release workflow.
+# IMAGE_TAG defaults to latest; set a release version such as 1.2.3 to pin an image.
+# Run: docker compose -f compose.dockerhub.yaml up -d
+name: pptxobjectkit
+services:
+  api:
+    ports:
+    - 5090:8080
+    image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/pptxobjectkit-playground-api:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+  ui:
+    ports:
+    - 8124:80
+    depends_on:
+    - api
+    image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/pptxobjectkit-playground:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always

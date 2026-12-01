@@ -112,7 +112,7 @@ For local object-kit playgrounds, run `docker compose up --build` from
 ### Run published Docker images
 
 The four conversion-service solutions and PdfObjectKit include a
-`compose.published.yaml` that pulls their services from Docker Hub without local
+`compose.dockerhub.yaml` that pulls their services from Docker Hub without local
 builds. For example:
 
 ```powershell
@@ -131,7 +131,7 @@ Compose loads this file automatically. Local `.env` files are ignored by Git;
 `.env.sample` provides the shared template. Then start the services:
 
 ```powershell
-docker compose -f compose.published.yaml up -d
+docker compose -f compose.dockerhub.yaml up -d
 ```
 
 `DOCKERHUB_NAMESPACE` must match the namespace used by the release workflow.
@@ -148,7 +148,7 @@ it replaces that solution's existing containers when switching deployment modes.
 Images require Linux containers and target AMD64.
 
 To stop the published deployment, run
-`docker compose -f compose.published.yaml down` from its solution folder.
+`docker compose -f compose.dockerhub.yaml down` from its solution folder.
 
 ## NuGet dependency updates
 

@@ -23,14 +23,23 @@ IMAGE_TAG=latest
 ```
 
 ```powershell
-docker compose -f compose.published.yaml up -d
+docker compose -f compose.dockerhub.yaml up -d
 ```
 
 Compose loads `.env` automatically. Set `IMAGE_TAG` to a version such as
 `1.2.3` to pin a release. Published images target Linux AMD64 and are pulled
-on each `up`. Both Compose files use the same project and ports, so switching
+on each `up`. All Compose files use the same project and ports, so switching
 between them replaces the existing deployment. Stop it with `docker compose
-down` or `docker compose -f compose.published.yaml down`, respectively.
+down` or `docker compose -f compose.dockerhub.yaml down`, respectively.
+
+To use GitHub Container Registry (GHCR), set `GHCR_NAMESPACE=phongnguyend/documentkit`
+(the lowercase GitHub owner/repository) in this folder's `.env` file, then run
+`docker compose -f compose.ghcr.yaml up -d`. Set `IMAGE_TAG` to `latest`, a
+release such as `1.2.3`, `branch-main` (if `main` is the default branch), or
+`sha-<full-commit-SHA>`. For a fork, use its lowercase owner/repository instead.
+If the packages are private, authenticate with `docker login ghcr.io` first.
+This uses the same services and ports as the other Compose files. Stop it with
+`docker compose -f compose.ghcr.yaml down`.
 
 The CLI is optional and does not start with the playground. Put input files in
 the `data` folder beside the Compose file; it is mounted at `/data` and ignored
@@ -41,14 +50,15 @@ writing output files.
 New-Item -ItemType Directory -Force data
 # Place input.pdf in data, then use either local or published images:
 docker compose run --build --rm cli to-json input.pdf document.json
-docker compose -f compose.published.yaml run --rm cli to-pdf document.json rebuilt.pdf
+docker compose -f compose.dockerhub.yaml run --rm cli to-pdf document.json rebuilt.pdf
 ```
 
 ### Docker Hub releases
 
 The [PdfObjectKit workflow](../../.github/workflows/pdfobjectkit.yml) builds
 the API, CLI, and UI images after the existing library build and snapshot tests.
-Branch and pull-request runs build only. Release tags such as
+Push and manual runs also publish to GHCR; pull-request runs build only.
+Release tags such as
 `releases/pdfobjectkit/v1.2.3` also publish:
 
 - `<namespace>/pdfobjectkit-playground-api:1.2.3`

@@ -1,0 +1,27 @@
+# Set DOCKERHUB_NAMESPACE to the Docker Hub account or organization used by the release workflow.
+# IMAGE_TAG defaults to latest; set a release version such as 1.2.3 to pin an image.
+# Run: docker compose -f compose.dockerhub.yaml up -d
+services:
+  api:
+    ports:
+    - 5094:8080
+    image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/xlsxobjectkit-playground-api:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+  playground:
+    ports:
+    - 8128:80
+    depends_on:
+    - api
+    image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/xlsxobjectkit-playground:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+  cli:
+    profiles:
+    - cli
+    volumes:
+    - ./files:/files
+    working_dir: /files
+    image: docker.io/${DOCKERHUB_NAMESPACE:?Set DOCKERHUB_NAMESPACE}/xlsxobjectkit-cli:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always

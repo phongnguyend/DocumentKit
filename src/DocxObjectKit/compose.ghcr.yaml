@@ -1,0 +1,19 @@
+# Set GHCR_NAMESPACE to the lowercase GitHub owner/repository (e.g. phongnguyend/documentkit).
+# IMAGE_TAG defaults to latest; release, branch-<branch>, and sha-<full-commit-SHA> tags are supported.
+# Run: docker compose -f compose.ghcr.yaml up -d
+name: docxobjectkit
+services:
+  api:
+    ports:
+    - 5092:8080
+    image: ghcr.io/${GHCR_NAMESPACE:?Set GHCR_NAMESPACE to the lowercase GitHub owner/repository}/docxobjectkit-playground-api:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+  ui:
+    ports:
+    - 8126:80
+    depends_on:
+    - api
+    image: ghcr.io/${GHCR_NAMESPACE:?Set GHCR_NAMESPACE to the lowercase GitHub owner/repository}/docxobjectkit-playground:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always

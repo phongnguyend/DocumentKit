@@ -112,9 +112,18 @@ All three API projects expose the same contract:
 ### Run all APIs with Docker Compose
 
 To use released Docker Hub images, follow the [published-image setup](../../README.md#run-published-docker-images)
-and run `docker compose -f compose.published.yaml up -d` after configuring
+and run `docker compose -f compose.dockerhub.yaml up -d` after configuring
 `DOCKERHUB_NAMESPACE` and `IMAGE_TAG` in this folder's `.env` file.
 Copy `.env.sample` to `.env` if needed; `IMAGE_TAG` defaults to `latest`.
+To use GitHub Container Registry (GHCR), set `GHCR_NAMESPACE=phongnguyend/documentkit`
+(the lowercase GitHub owner/repository) in this folder's `.env` file, then run
+`docker compose -f compose.ghcr.yaml up -d`. Set `IMAGE_TAG` to `latest`, a
+release such as `1.2.3`, `branch-main` (if `main` is the default branch), or
+`sha-<full-commit-SHA>`. For a fork, use its lowercase owner/repository instead.
+If the packages are private, authenticate with `docker login ghcr.io` first.
+This uses the same services and ports as the other Compose files. Stop it with
+`docker compose -f compose.ghcr.yaml down`.
+
 The commands below build images locally.
 
 Build and start all three APIs from `src/HtmlToPdf`:

@@ -1,0 +1,30 @@
+name: pdfobjectkit
+
+services:
+  playground:
+    image: ghcr.io/${GHCR_NAMESPACE:?Set GHCR_NAMESPACE to the lowercase GitHub owner/repository}/pdfobjectkit-playground:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+    depends_on:
+      - api
+    ports:
+      - "8074:80"
+
+  api:
+    image: ghcr.io/${GHCR_NAMESPACE:?Set GHCR_NAMESPACE to the lowercase GitHub owner/repository}/pdfobjectkit-playground-api:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+    init: true
+    ports:
+      - "8070:8080"
+
+  cli:
+    image: ghcr.io/${GHCR_NAMESPACE:?Set GHCR_NAMESPACE to the lowercase GitHub owner/repository}/pdfobjectkit-cli:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+    profiles:
+      - cli
+    init: true
+    working_dir: /data
+    volumes:
+      - ./data:/data

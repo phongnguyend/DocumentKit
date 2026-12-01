@@ -1,0 +1,27 @@
+# Set GHCR_NAMESPACE to the lowercase GitHub owner/repository (e.g. phongnguyend/documentkit).
+# IMAGE_TAG defaults to latest; release, branch-<branch>, and sha-<full-commit-SHA> tags are supported.
+# Run: docker compose -f compose.ghcr.yaml up -d
+services:
+  api:
+    ports:
+    - 5094:8080
+    image: ghcr.io/${GHCR_NAMESPACE:?Set GHCR_NAMESPACE to the lowercase GitHub owner/repository}/xlsxobjectkit-playground-api:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+  playground:
+    ports:
+    - 8128:80
+    depends_on:
+    - api
+    image: ghcr.io/${GHCR_NAMESPACE:?Set GHCR_NAMESPACE to the lowercase GitHub owner/repository}/xlsxobjectkit-playground:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
+  cli:
+    profiles:
+    - cli
+    volumes:
+    - ./files:/files
+    working_dir: /files
+    image: ghcr.io/${GHCR_NAMESPACE:?Set GHCR_NAMESPACE to the lowercase GitHub owner/repository}/xlsxobjectkit-cli:${IMAGE_TAG:-latest}
+    platform: linux/amd64
+    pull_policy: always
